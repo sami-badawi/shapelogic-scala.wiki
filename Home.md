@@ -1,39 +1,73 @@
-# README for Shapelogic Scala #
+![Logo](https://github.com/sami-badawi/shapelogic/blob/master/docs/image/shapelogicsmallgradient.png)
 
-The purpose of Shapelogic Scala is to make image processing more generic 
-and to port some of the algorithm from Shapelogic Java.
+# Shapelogic Scala #
+
+The purpose of Shapelogic Scala is to make a simple generic image processing / computer vision in Scala.
+
+## Background ##
+
+Doing image processing in Java is harder than it should be.
+Java Abstract Window Toolkit (AWT) have had image functionality since Java 1.0.
+This feels dated and has many problems:
+* Java does not have the unsigned integer that are prevalent in image processing.
+* AWT was made for the purpose of making GUIs and 2D graphics.
+* There are a lot of encapsulation and dependencies.
+* It feels clumsy.
+
+[BoofCV](http://boofcv.org) and [ImageJ](https://imagej.nih.gov/ij/features.html)
+are a good new image processing libraries for Java, but they don't use Scala's advanced language features.
 
 ## Goals ##
 
-Java Abstract Window Toolkit (AWT) have had image functionality since Java 1.0.
-Image processing in Java has problems.
-Java does not have the unsigned integer that are prevalent in image processing.
-There are workarounds but it feels clumsy.
-
-[BoofCV](http://boofcv.org) and [ImageJ](https://imagej.nih.gov/ij/features.html)
-are a good new image processing library for Java.
-Scala has a lot of advanced type machinery. 
-It should be possible to use that for a more generic image definition.
+* Make minimal uniform classes to for images in ideomatic Scala
+* Make loaders and savers for these
+* Make system for combining image operations
+* Port some algorithms from Shapelogic Java 
+  * Vectorization 
+  * Feature extraction
+* Combine with machine learning to do some image classification
 
 ## Shapelogic History ##
 
-Shapelogic was started in 2007 as a Java image processing library.
+[Shapelogic Java](http://shapelogic.org) was started in 2007 as a Java image processing library.
 The primary purpose was add functional programming techniques to Java.
 Functional programming ideas have made it into Java 8 and Scala.
 Shapelogic Java is now bit rotted. 
 
-This incarnation of Shapelogic was started in 2016. 
+Shapelogic Scala was started in 2016. 
 
 ## Status ##
 
-* Version 0.0.2
+* Version 0.0.4
 * Early experimentation
+* Pre alpha
+
+## Features finished ##
+
+* Image classes created
+* Some image loaders written and tested
+* First command line script using this created
+
+## Planned features ##
+
+* Image operations
+* Image writers
+* Image operation pipelines
+* Vectorize skeletonized lines (Shapelogic Java port)
+* Compine vectorized lines (Shapelogic Java port)
+* Use machine learning for classification
+
+## Dependencies ##
+
+The goal is to keep library dependencies for Shapelogic low.
+Currently the images loaders are using javax.imageio. They are only part of Oracle JDK not on OpenJDK.
+Loaders might be rewritten to use commons-imaging or imglib2.
 
 ## How do I get set up? ##
 
 * Stardard Git and SBT Scala project
 * Currently no configuration
-* Dependencies on Spire
+* Dependencies on Spire, Simulacrum, javax.imageio
 * No database is used
 * How to run tests: ```sbt test```
 * Currently no GUI all command line
