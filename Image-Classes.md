@@ -10,7 +10,7 @@ There are 3 image trait. They are all minimal generic.
 * WriteImage
 * BufferImageTrait
 
-They are Simulacrum type classes. This means that it is easy to wrap these around many image classes.
+They are [Simulacrum](https://github.com/mpilquist/simulacrum) type classes. This means that it is easy to wrap these around many image classes.
 
 ## ReadImage
 [ReadImage](https://github.com/sami-badawi/shapelogic/blob/master/src/main/scala/org/shapelogic/sc/image/ReadImage.scala) has minimal read functionality.
