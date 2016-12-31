@@ -1,9 +1,16 @@
-# Image Classes
+# Image Classes and Traits
 
-There are 3 main image classes:
+Central to Shapelogic Scala is minimal generic image traits and classes.
+
+# Image Trait
+
+There are 3 image trait. They are all minimal generic.
+
 * ReadImage
 * WriteImage
-* BufferImage
+* BufferImageTrait
+
+They are Simulacrum type classes. This means that it is easy to wrap these around many image classes.
 
 ## ReadImage
 ReadImage has minimal read functionality.
@@ -11,6 +18,13 @@ ReadImage has minimal read functionality.
 ## WriteImage
 WriteImage has minimal read and write functionality.
 Subclass of ReadImage
+
+## BufferImageTrait
+
+
+# Image Classes
+
+* BufferImage
 
 ## BufferImage
 BufferImage is a buffered memory based image. 
