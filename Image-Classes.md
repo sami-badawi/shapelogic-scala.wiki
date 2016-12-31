@@ -1,4 +1,4 @@
-# Image classes
+# Image Classes
 
 There are 3 main image classes:
 * ReadImage
