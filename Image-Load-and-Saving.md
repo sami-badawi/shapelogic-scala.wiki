@@ -8,6 +8,7 @@ Contenders for an io library:
 * javax.imageio
 * commons-imaging
 * imglib2
+* TwelveMonkeys
 
 # javax.imageio
 Comes by default if you are using Oracle JDK. Works well with the AWT BufferedImage.
@@ -18,3 +19,5 @@ Extensive library.
 # imglib2
 Used by new ImageJ 2.
 
+#TwelveMonkeys
+https://github.com/haraldk/TwelveMonkeys
