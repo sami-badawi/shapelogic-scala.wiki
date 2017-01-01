@@ -2,6 +2,8 @@ Currently Shapelogic Scala is using javax.imageio for image load and save.
 This created a dependency on Oracle JDK.
 The load and save needs more work.
 
+Good video on issues with [image processing in Java](https://vimeo.com/138956645)
+
 Contenders for an io library:
 * javax.imageio
 * commons-imaging
