@@ -17,7 +17,10 @@ Comes by default if you are using Oracle JDK. Works well with the AWT BufferedIm
 Extensive library.
 
 # imglib2
-Used by new ImageJ 2.
+The imglib2 lib is used by new ImageJ 2.
+It is an elegant framework for handling multi dimensional images.
+Also this would make it easier to integrate Shapelogic Scala with ImageJ.
+This is not the primary purpose but would make Shapelogic Scala.
 
 #TwelveMonkeys
 https://github.com/haraldk/TwelveMonkeys
