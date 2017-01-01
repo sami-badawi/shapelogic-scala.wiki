@@ -21,3 +21,5 @@ Used by new ImageJ 2.
 
 #TwelveMonkeys
 https://github.com/haraldk/TwelveMonkeys
+Pretty lightweight. Fixes problem in Oracles implementation of image handlers.
+Dependent on javax.imageio.
