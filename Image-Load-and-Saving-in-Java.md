@@ -15,7 +15,10 @@ Contenders for Shapelogic IO library:
 * TwelveMonkeys
 
 # javax.imageio
-Comes by default if you are using Oracle JDK. Works well with the AWT BufferedImage.
+
+* Comes by default if you are using Oracle JDK. 
+* Works well with the AWT BufferedImage.
+* Does not work on OpenJDK.
 
 # Apache commons-imaging
 
