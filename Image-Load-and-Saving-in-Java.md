@@ -1,12 +1,11 @@
-Page for evaluation of different image IO libraries.
+Page for evaluation of different image IO libraries all written in Java.
 
-Currently Shapelogic Scala is using javax.imageio for image load and save.
-This created a dependency on Oracle JDK.
-The load and save needs more work.
+Currently Shapelogic Scala is using javax.imageio for image load and save. This created a dependency on Oracle JDK.
 
 Good video on issues with [image processing in Java](https://vimeo.com/138956645)
 
-Contenders for Shapelogic IO library:
+## Contenders for Shapelogic IO library
+
 * javax.imageio
 * Apache commons-imaging
 * ImgLib2
@@ -35,9 +34,10 @@ Contenders for Shapelogic IO library:
 
 # ImageJ
 
-* ImageJ is a great image processing lib in Java.
+* ImageJ is a great image processing lib for Java.
 * ImageJ integration is not the primary purpose but would make Shapelogic Scala.
-* It is a light weight dependency and you can display images by including jars.
+* ImageJ is a light weight dependency. 
+* Allows you to easily display images.
 
 # SCIFIO
 SCIFIO (SCientific Image Format Input & Output)
