@@ -14,7 +14,10 @@ Contenders for an io library:
 Comes by default if you are using Oracle JDK. Works well with the AWT BufferedImage.
 
 # commons-imaging
-Extensive library.
+Many different image formats.
+Here is an [image load example](https://commons.apache.org/proper/commons-imaging/xref-test/org/apache/commons/imaging/examples/ImageReadExample.html). The library is dependent on using AWT graphical contexts for creating images.
+Project is not very active.
+The documentation spotty.
 
 # imglib2
 The imglib2 lib is used by new ImageJ 2.
