@@ -28,7 +28,18 @@ Comes by default if you are using Oracle JDK. Works well with the AWT BufferedIm
 * It is an elegant framework for handling multi dimensional images.
 * Also this would make it easier to integrate Shapelogic Scala with ImageJ. 
 
-ImageJ integration is not the primary purpose but would make Shapelogic Scala.
+# ImageJ
+
+* ImageJ is a great image processing lib in Java.
+* ImageJ integration is not the primary purpose but would make Shapelogic Scala.
+* It is a light weight dependency and you can display images by including jars.
+
+# SCIFIO
+SCIFIO (SCientific Image Format Input & Output)
+
+* This library can load and save in a lot of image format it works with ImgLib2.
+* There are quite a lot of dependencies.
+
 
 #TwelveMonkeys
 
