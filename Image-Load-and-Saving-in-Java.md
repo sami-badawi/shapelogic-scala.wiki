@@ -10,6 +10,8 @@ Contenders for Shapelogic IO library:
 * javax.imageio
 * Apache commons-imaging
 * ImgLib2
+* ImageJ
+* SCIFIO
 * TwelveMonkeys
 
 # javax.imageio
