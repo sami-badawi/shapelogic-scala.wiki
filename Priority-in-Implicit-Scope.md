@@ -54,7 +54,11 @@ class LowPriorityImplicits must be a trait. Specialized version of class HighWit
 traits cannot have type parameters with context bounds `: ...' nor view bounds `<% ...'
 ```
 
+This problem was resolved. And unit test are not working.
 
+## Problem with Initialization
+
+Another problem is initialization.
 
 ```scala
 object NumberPromotionSpec {
