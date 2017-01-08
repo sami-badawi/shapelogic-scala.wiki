@@ -47,4 +47,22 @@ Simple solution is to priority in implicit scope to chose the right NumberPromot
 
 Here is the best [implicit scope priority](http://eed3si9n.com/revisiting-implicits-without-import-tax) reference.
 
-However using the techniques there did not work.
+## Problems with NumberPromotion
+
+The scope priority rules are not playing nice with specialization and generics
+
+Approach for for priority of number promoter
+
+```scala
+class HighWithLowPriorityImplicits[@specialized I: ClassTag: Numeric: Ordering] extends LowPriorityImplicits[I]
+```
+
+1. LowPriorityImplicits must be a trait otherwise it will not be specialized
+1. LowPriorityImplicits cannot be a trait since traits cannot take context bounds and I need that for it to be specialized
+
+### Error messages
+```
+class LowPriorityImplicits must be a trait. Specialized version of class HighWithLowPriorityImplicits will inherit generic org.shapelogic.sc.operation.NumberPromotion.LowPriorityImplicits[Boolean]
+
+traits cannot have type parameters with context bounds `: ...' nor view bounds `<% ...'
+```
