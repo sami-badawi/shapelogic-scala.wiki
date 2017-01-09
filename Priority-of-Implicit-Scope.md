@@ -109,7 +109,7 @@ Approach for for priority of number promoter
 1. LowPriorityImplicits cannot be a trait since traits cannot take context bounds and I need that for it to be specialized
 
 ### Error messages
-```
+```scala
 class LowPriorityImplicits must be a trait. Specialized version of class HighWithLowPriorityImplicits will inherit generic org.shapelogic.sc.operation.NumberPromotion.LowPriorityImplicits[Boolean]
 
 traits cannot have type parameters with context bounds `: ...' nor view bounds `<% ...'
