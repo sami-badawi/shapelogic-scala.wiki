@@ -1,5 +1,7 @@
 # Priority in Implicit Scope
 
+Normalizing signed Byte and Short is one of the problem with image processing that causes a lot of indirection. Bytes in image processing are unsigned while Bytes in Java / Scala are signed. Priority in Implicit Scope is the first strategy for solving this problem.
+
 Main functionality in type based number promotion. [NumberPromotion trait](https://github.com/sami-badawi/shapelogic-scala/blob/master/src/main/scala/org/shapelogic/sc/operation/NumberPromotion.scala).
 
 [NumberPromotion unit tests](https://github.com/sami-badawi/shapelogic-scala/blob/master/src/test/scala/org/shapelogic/sc/operation/NumberPromotionSpec.scala).
