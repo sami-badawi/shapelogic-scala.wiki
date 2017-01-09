@@ -1,3 +1,5 @@
+### Code example of priority of implicit scope in image processing
+
 Bytes in image processing are unsigned while Bytes in Java / Scala are signed. When you do calculation on byte images you often need to do then using integers.
 
 This problem can be solved having specialized image classes for every type of image. Here is the [BoofCV class hierarchy](http://boofcv.org/index.php?title=Tutorial_Images).
