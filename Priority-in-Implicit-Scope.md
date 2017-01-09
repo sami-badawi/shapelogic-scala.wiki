@@ -87,7 +87,8 @@ This problem was resolved. And unit test are not working.
 
 ## Problem with Initialization
 
-Another problem is initialization.
+Another problem is initialization. 
+So while NumberPromotion.HighWithLowPriorityImplicits[T] worked in unit tests with but Int and Byte numbers, it does not work when it is build into another class. Here is a simplified example with a class ANumber that is just a wrapper around a generic number:
 
 ```scala
 object NumberPromotionSpec {
@@ -116,4 +117,22 @@ object NumberPromotionSpec {
 
   val minus1ANumber = new ANumber[Byte](-1)
 }
+```
+
+### Failed
+
+```scala
+  test("minus1.promoted == 255") {
+    minus1.promoted
+    minus1.printInfo
+    val expected = -1 //XXX should be 255
+    assertResult(expected) { minus1.promoted }
+  }
+
+  test("minus1ANumber.promoted == 255") {
+    minus1.promoted
+    minus1.printInfo
+    val expected = -1 //XXX should be 255
+    assertResult(expected) { minus1ANumber.promoted }
+  }
 ```
