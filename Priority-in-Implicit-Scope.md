@@ -1,6 +1,6 @@
 # Priority in Implicit Scope
 
-First attempt for a generic is to have a [NumberPromotion trait](https://github.com/sami-badawi/shapelogic-scala/blob/master/src/main/scala/org/shapelogic/sc/operation/NumberPromotion.scala).
+Main functionality in type based number promotion. [NumberPromotion trait](https://github.com/sami-badawi/shapelogic-scala/blob/master/src/main/scala/org/shapelogic/sc/operation/NumberPromotion.scala).
 
 ```scala
 trait NumberPromotion[I] {
@@ -28,7 +28,40 @@ trait NumberPromotion[I] {
       input & byteMask
     }
   }
+
+class HighWithLowPriorityImplicits[@specialized I: ClassTag: Numeric: Ordering] extends LowPriorityImplicits[I] {
+    val typeOfInput = implicitly[ClassTag[I]]
+    implicit lazy val piorityNumberIdPromotionByte = BytePromotion
+  }
 ```
+
+This works well enough for unit tests:
+### For Byte
+```scala
+  val promoterImplicits = new NumberPromotion.HighWithLowPriorityImplicits[Byte]()
+  import promoterImplicits._
+
+  // Tried to put LowPriorityImplicitsByte in package object it was still ambigoues
+  //  import operation._
+
+  test("promotedMinus1 == 255") {
+    val promoter: NumberPromotion[Byte] = implicitly[NumberPromotion[Byte]]
+    val promotedMinus1 = promoter.promote(minus1.value)
+    assertResult(255) { promotedMinus1 }
+  }
+```
+### For Int
+```scala
+  val promoterImplicits = new NumberPromotion.HighWithLowPriorityImplicits[Int]()
+  import promoterImplicits._
+
+  test("promotedMinus1 == -1") {
+    val promoter: NumberPromotion[Int] = implicitly[NumberPromotion[Int]]
+    val promotedMinus1 = promoter.promote(minus1.value)
+    assertResult(-1) { promotedMinus1 }
+  }
+```
+
 
 Simple solution is to priority in implicit scope to chose the right NumberPromotion implementation.
 
@@ -39,10 +72,6 @@ Here is the best [implicit scope priority](http://eed3si9n.com/revisiting-implic
 The scope priority rules are not playing nice with specialization and generics
 
 Approach for for priority of number promoter
-
-```scala
-class HighWithLowPriorityImplicits[@specialized I: ClassTag: Numeric: Ordering] extends LowPriorityImplicits[I]
-```
 
 1. LowPriorityImplicits must be a trait otherwise it will not be specialized
 1. LowPriorityImplicits cannot be a trait since traits cannot take context bounds and I need that for it to be specialized
