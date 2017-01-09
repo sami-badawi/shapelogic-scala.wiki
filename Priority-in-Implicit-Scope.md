@@ -2,6 +2,8 @@
 
 Main functionality in type based number promotion. [NumberPromotion trait](https://github.com/sami-badawi/shapelogic-scala/blob/master/src/main/scala/org/shapelogic/sc/operation/NumberPromotion.scala).
 
+[NumberPromotion unit tests](https://github.com/sami-badawi/shapelogic-scala/blob/master/src/test/scala/org/shapelogic/sc/operation/NumberPromotionSpec.scala).
+
 ```scala
 trait NumberPromotion[I] {
   /*
