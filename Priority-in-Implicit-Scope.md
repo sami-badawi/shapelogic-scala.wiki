@@ -119,7 +119,7 @@ object NumberPromotionSpec {
 }
 ```
 
-### Failed test ANumber
+### Failed test for ANumber
 
 ```scala
   test("minus1.promoted == 255") {
