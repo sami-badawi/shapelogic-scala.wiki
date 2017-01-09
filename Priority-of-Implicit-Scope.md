@@ -1,10 +1,19 @@
 # Priority in Implicit Scope
 
-Normalizing signed Byte and Short is one of the problem with image processing that causes a lot of indirection. Bytes in image processing are unsigned while Bytes in Java / Scala are signed. Priority in Implicit Scope is the first strategy for solving this problem.
+Bytes in image processing are unsigned while Bytes in Java / Scala are signed. Further more when you do calculation on byte images you often need to do then in integers.
 
-Main functionality in type based number promotion. [NumberPromotion trait](https://github.com/sami-badawi/shapelogic-scala/blob/master/src/main/scala/org/shapelogic/sc/operation/NumberPromotion.scala).
+This problem can having specialized image classes for every type of image. Here are the [BoofCV classes](http://boofcv.org/index.php?title=Tutorial_Images).
 
-[NumberPromotion unit tests](https://github.com/sami-badawi/shapelogic-scala/blob/master/src/test/scala/org/shapelogic/sc/operation/NumberPromotionSpec.scala).
+Shapelogic Scala aims to make generic image processing code possible.
+The problem is that going from the Byte type you need a generic way of promoting a signed byte to an unsigned number in a different type.
+While for Float image you can do everything in floats.
+To handle this you need some sort of dependently typed programming.
+
+Shapelogic first strategy for solving this problem is using priority in implicit scope. Using techniques similar to Shapeless.
+
+Main trait in type based generic number promotion trait is [NumberPromotion](https://github.com/sami-badawi/shapelogic-scala/blob/master/src/main/scala/org/shapelogic/sc/operation/NumberPromotion.scala). The companion object contains a lot of helpers that will actually do the e.g.: HighWithLowPriorityImplicits.
+
+See [NumberPromotion unit tests](https://github.com/sami-badawi/shapelogic-scala/blob/master/src/test/scala/org/shapelogic/sc/operation/NumberPromotionSpec.scala) for more details.
 
 ```scala
 trait NumberPromotion[I] {
