@@ -136,3 +136,23 @@ object NumberPromotionSpec {
     assertResult(expected) { minus1ANumber.promoted }
   }
 ```
+
+## AUX / Lemma Pattern to the Rescue
+
+Here is a solution that is both generic and using priority implicit scope:
+
+```scala
+  case class ANumberWithImplicit[@specialized I: ClassTag: Numeric: Ordering, @specialized O](val value: I)(implicit promoter: NumberPromotion.Aux[I, O]) {
+    lazy val promoted: O = promoter.promote(value)
+  }
+
+  test("ANumberWithImplicit(-1).promoted == 255") {
+    lazy val promoterImplicits = new NumberPromotion.HighWithLowPriorityImplicits[Byte]()
+    import promoterImplicits._
+    val byte: Byte = -1
+    val aNumberWithImplicit = new ANumberWithImplicit(byte)
+    val expected = 255 //XXX should be 255
+    val actual: Int = aNumberWithImplicit.promoted
+    assertResult(expected) { actual }
+  }
+```
