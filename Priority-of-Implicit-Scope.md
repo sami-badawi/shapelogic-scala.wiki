@@ -2,14 +2,14 @@
 
 Bytes in image processing are unsigned while Bytes in Java / Scala are signed. Further more when you do calculation on byte images you often need to do then in integers.
 
-This problem can be solved having specialized image classes for every type of image. Here are the [BoofCV classes](http://boofcv.org/index.php?title=Tutorial_Images).
+This problem can be solved having specialized image classes for every type of image. Here are the [BoofCV class hierarchy](http://boofcv.org/index.php?title=Tutorial_Images).
 
 Shapelogic Scala aims to make generic image processing code possible.
 The problem is that going from the Byte type you need a generic way of promoting a signed byte to an unsigned number in a different type.
 While for Float image you can do everything in floats.
 To handle this you need some sort of dependently typed programming.
 
-Shapelogic first strategy for solving this problem is using priority in implicit scope. Using techniques similar to Shapeless.
+Shapelogic first strategy for solving this problem is using **priority of implicit scope**, a techniques often used in [Shapeless](https://github.com/milessabin/shapeless).
 
 Main trait in type based generic number promotion trait is [NumberPromotion](https://github.com/sami-badawi/shapelogic-scala/blob/master/src/main/scala/org/shapelogic/sc/operation/NumberPromotion.scala). The companion object contains a lot of helpers that will actually do the e.g.: HighWithLowPriorityImplicits.
 
@@ -75,14 +75,35 @@ This works well enough for unit tests:
   }
 ```
 
-
 Simple solution is to priority in implicit scope to chose the right NumberPromotion implementation.
 
 Here is the best [implicit scope priority](http://eed3si9n.com/revisiting-implicits-without-import-tax) reference.
 
-## Problems with NumberPromotion
+## AUX / Lemma Pattern to the Rescue
 
-The scope priority rules are not playing nice with specialization and generics
+There are a log of problems with combining generic and priority of implicit scope. The way to get around this is to use the AUX / lemma pattern. 
+
+Here is a solution that is both generic and using priority implicit scope:
+
+```scala
+  case class ANumberWithImplicit[@specialized I: ClassTag: Numeric: Ordering, @specialized O](val value: I)(implicit promoter: NumberPromotion.Aux[I, O]) {
+    lazy val promoted: O = promoter.promote(value)
+  }
+
+  test("ANumberWithImplicit(-1).promoted == 255") {
+    lazy val promoterImplicits = new NumberPromotion.HighWithLowPriorityImplicits[Byte]()
+    import promoterImplicits._
+    val byte: Byte = -1
+    val aNumberWithImplicit = new ANumberWithImplicit(byte)
+    val expected = 255 //XXX should be 255
+    val actual: Int = aNumberWithImplicit.promoted
+    assertResult(expected) { actual }
+  }
+```
+
+## Problems with Combining Generic and Priority of Implicit Scope
+
+The scope priority rules are not playing nice with specialization and generics. Here are a few of the error messages that this caused:
 
 Approach for for priority of number promoter
 
@@ -98,9 +119,9 @@ traits cannot have type parameters with context bounds `: ...' nor view bounds `
 
 This problem was resolved. And unit test are not working.
 
-## Problem with Initialization
+## Problem with Initialization of Class
 
-Another problem is initialization. 
+Another problem is initialization of class. 
 So while ```NumberPromotion.HighWithLowPriorityImplicits[T]``` worked in unit tests with but Int and Byte numbers, it does not work when it is build into another class. Here is a simplified example with a class ```ANumber[T]``` that is just a wrapper around a generic number:
 
 ```scala
@@ -147,25 +168,5 @@ object NumberPromotionSpec {
     minus1.printInfo
     val expected = -1 //XXX should be 255
     assertResult(expected) { minus1ANumber.promoted }
-  }
-```
-
-## AUX / Lemma Pattern to the Rescue
-
-Here is a solution that is both generic and using priority implicit scope:
-
-```scala
-  case class ANumberWithImplicit[@specialized I: ClassTag: Numeric: Ordering, @specialized O](val value: I)(implicit promoter: NumberPromotion.Aux[I, O]) {
-    lazy val promoted: O = promoter.promote(value)
-  }
-
-  test("ANumberWithImplicit(-1).promoted == 255") {
-    lazy val promoterImplicits = new NumberPromotion.HighWithLowPriorityImplicits[Byte]()
-    import promoterImplicits._
-    val byte: Byte = -1
-    val aNumberWithImplicit = new ANumberWithImplicit(byte)
-    val expected = 255 //XXX should be 255
-    val actual: Int = aNumberWithImplicit.promoted
-    assertResult(expected) { actual }
   }
 ```
