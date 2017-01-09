@@ -12,4 +12,4 @@ Bytes in image processing are unsigned while Bytes in Java / Scala are signed.
 This is a good candidate for type level programming.
 
 First approach for handling this is having implicit with different priorities that will take a buffer type and translate it to say a calculation type with normalized sign. This topic is quite extensive and have it own page:
-[Priority-in-Implicit-Scope](Priority-in-Implicit-Scope)
+[Priority-of-Implicit-Scope](Priority-of-Implicit-Scope)
