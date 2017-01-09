@@ -153,6 +153,8 @@ object NumberPromotionSpec {
 
 ### Failed test for ANumber
 
+Here is an example class ANumber.  The number promotion is done inside the class that needs it. That did not work:
+
 ```scala
   test("minus1.promoted == 255") {
     minus1.promoted
