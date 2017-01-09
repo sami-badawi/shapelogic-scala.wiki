@@ -2,7 +2,7 @@
 
 Bytes in image processing are unsigned while Bytes in Java / Scala are signed. Further more when you do calculation on byte images you often need to do then in integers.
 
-This problem can having specialized image classes for every type of image. Here are the [BoofCV classes](http://boofcv.org/index.php?title=Tutorial_Images).
+This problem can be solved having specialized image classes for every type of image. Here are the [BoofCV classes](http://boofcv.org/index.php?title=Tutorial_Images).
 
 Shapelogic Scala aims to make generic image processing code possible.
 The problem is that going from the Byte type you need a generic way of promoting a signed byte to an unsigned number in a different type.
