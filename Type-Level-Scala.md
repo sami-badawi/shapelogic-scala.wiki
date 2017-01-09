@@ -10,3 +10,6 @@ Shapelogic Scala's goal is to use type level programming but shield the user of 
 Normalizing signed Byte and Short is one of the problem with image processing that causes a lot of indirection.
 Bytes in image processing are unsigned while Bytes in Java / Scala are signed.
 This is a good candidate for type level programming.
+
+First approach for handling this is having implicit with different priorities that will take a buffer type and translate it to say a calculation type with normalized sign:
+[Priority-in-Implicit-Scope](Priority-in-Implicit-Scope)
