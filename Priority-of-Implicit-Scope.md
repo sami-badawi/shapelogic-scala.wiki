@@ -38,13 +38,16 @@ trait NumberPromotion[I] {
     }
   }
 
-  class NumberIdPromotion[@specialized(Byte, Short, Int, Long, Float, Double) I: ClassTag: Numeric: Ordering]() extends NumberPromotion[I] {
+  class NumberIdPromotion[@specialized(Byte, Short, Int, Long, Float, Double) 
+    I: ClassTag: Numeric: Ordering]() 
+  extends NumberPromotion[I] {
     type Out = I
 
     def promote(input: I): I = {
       input
     }
   }
+
   object NormalPrimitiveNumberPromotionImplicits {
     implicit val bytePromotionImplicit = BytePromotion
     implicit val shortPromotionImplicit = ShortPromotion
