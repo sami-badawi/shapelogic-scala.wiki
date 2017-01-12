@@ -13,7 +13,9 @@ Finding a workable solution took quite a bit of trail and error. This page has 2
 
 # Generic Implicit Build From List of Individual Implicit
 
-It seems like you should be able to have one generic identity promotion that can be instantiated for different types. Turns out that it is much simpler to statically instantiate one promoter for each primitive type package them up in one object and import that.
+It seems like you should be able to have one generic identity promotion, NumberIdPromotion made implicit in LowPriorityImplicits, that works for every different types overridden by the number promoter for Byte that takes special handling. 
+
+Turns out that it is much simpler to statically instantiate one promoter for each primitive numer type package them up in one object, NormalPrimitiveNumberPromotionImplicits, and import that.
 
 ```scala
 trait NumberPromotion[I] {
