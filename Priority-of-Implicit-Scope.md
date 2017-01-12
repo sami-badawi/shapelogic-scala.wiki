@@ -9,11 +9,11 @@ The problem is that going from the Byte type you need a generic way of promoting
 While for Float image you can do everything in floats.
 To handle this you need some sort of dependently typed programming.
 
-Shapelogic first strategy for solving this problem is using **priority of implicit scope**, a techniques often used in [Shapeless](https://github.com/milessabin/shapeless).
+Finding a workable solution took quite a bit of trail and error. This page has 2 solutions and ends with beginner mistakes.
 
-Main trait in type based generic number promotion trait is [NumberPromotion](https://github.com/sami-badawi/shapelogic-scala/blob/master/src/main/scala/org/shapelogic/sc/operation/NumberPromotion.scala). The companion object contains a lot of helpers that will actually do the e.g.: HighWithLowPriorityImplicits.
+# Implicit Build From of Individual Implicit
 
-See [NumberPromotion unit tests](https://github.com/sami-badawi/shapelogic-scala/blob/master/src/test/scala/org/shapelogic/sc/operation/NumberPromotionSpec.scala) for more details.
+It seems like you should be able to have one generic identity promotion that can be instantiated for different types. Turns out that it is much simpler to statically instantiate one promoter for each primitive type package them up in one object and import that.
 
 ```scala
 trait NumberPromotion[I] {
@@ -28,7 +28,43 @@ trait NumberPromotion[I] {
    */
   def promote(input: I): Out
 }
+  val byteMask: Int = 0xff
+  val shortMask: Int = 0xffff
 
+  object BytePromotion extends NumberPromotion[Byte] {
+    type Out = Int
+    def promote(input: Byte): Int = {
+      input & byteMask
+    }
+  }
+
+  class NumberIdPromotion[@specialized(Byte, Short, Int, Long, Float, Double) I: ClassTag: Numeric: Ordering]() extends NumberPromotion[I] {
+    type Out = I
+
+    def promote(input: I): I = {
+      input
+    }
+  }
+  object NormalPrimitiveNumberPromotionImplicits {
+    implicit val bytePromotionImplicit = BytePromotion
+    implicit val shortPromotionImplicit = ShortPromotion
+    implicit lazy val intPromotionImplicit = new NumberPromotion.NumberIdPromotion[Int]
+    implicit lazy val floatPromotionImplicit = new NumberPromotion.NumberIdPromotion[Float]
+    implicit lazy val doublePromotionImplicit = new NumberPromotion.NumberIdPromotion[Double]
+  }
+
+```
+
+
+# Priority of Implicit Scope
+
+Shapelogic first working strategy for solving this problem is using **priority of implicit scope**, a techniques often used in [Shapeless](https://github.com/milessabin/shapeless).
+
+Main trait in type based generic number promotion trait is [NumberPromotion](https://github.com/sami-badawi/shapelogic-scala/blob/master/src/main/scala/org/shapelogic/sc/operation/NumberPromotion.scala). The companion object contains a lot of helpers that will actually do the e.g.: HighWithLowPriorityImplicits.
+
+See [NumberPromotion unit tests](https://github.com/sami-badawi/shapelogic-scala/blob/master/src/test/scala/org/shapelogic/sc/operation/NumberPromotionSpec.scala) for more details.
+
+```scala
   class LowPriorityImplicits[@specialized I: ClassTag: Numeric: Ordering] {
     implicit val promotorL = new NumberIdPromotion[I]
   }
