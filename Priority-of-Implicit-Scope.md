@@ -11,7 +11,7 @@ To handle this you need some sort of dependently typed programming.
 
 Finding a workable solution took quite a bit of trail and error. This page has 2 solutions and ends with beginner mistakes.
 
-# Implicit Build From of Individual Implicit
+# Generic Implicit Build From List Individual Implicit
 
 It seems like you should be able to have one generic identity promotion that can be instantiated for different types. Turns out that it is much simpler to statically instantiate one promoter for each primitive type package them up in one object and import that.
 
