@@ -65,9 +65,9 @@ trait NumberPromotion[I] {
 
 Shapelogic first working strategy for solving this problem is using **priority of implicit scope**, a techniques often used in [Shapeless](https://github.com/milessabin/shapeless).
 
-Main trait in type based generic number promotion trait is [NumberPromotion](https://github.com/sami-badawi/shapelogic-scala/blob/master/src/main/scala/org/shapelogic/sc/operation/NumberPromotion.scala). The companion object contains a lot of helpers that will actually do the e.g.: HighWithLowPriorityImplicits.
+Main trait in type based generic number promotion trait is [NumberPromotion](https://github.com/sami-badawi/shapelogic-scala/blob/master/src/main/scala/org/shapelogic/sc/numeric/NumberPromotion.scala). The companion object contains a lot of helpers that will actually do the e.g.: HighWithLowPriorityImplicits.
 
-See [NumberPromotion unit tests](https://github.com/sami-badawi/shapelogic-scala/blob/master/src/test/scala/org/shapelogic/sc/operation/NumberPromotionSpec.scala) for more details.
+See [NumberPromotion unit tests](https://github.com/sami-badawi/shapelogic-scala/blob/master/src/test/scala/org/shapelogic/sc/numeric/NumberPromotionSpec.scala) for more details.
 
 ```scala
   class LowPriorityImplicits[@specialized I: ClassTag: Numeric: Ordering] {
