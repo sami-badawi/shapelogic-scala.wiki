@@ -6,8 +6,41 @@ The [Haskell library Repa](https://wiki.haskell.org/Numeric_Haskell:_A_Repa_Tuto
 
 There is a package with [Image Operations](https://github.com/sami-badawi/shapelogic-scala/tree/master/src/main/scala/org/shapelogic/sc/operation)
 
-Simplest Image Operations is [ImageOperation](https://github.com/sami-badawi/shapelogic/blob/master/src/main/scala/org/shapelogic/sc/operation/ImageOperation.scala)
-This creates an image of a possibly different type but with same structure where the same function is handling each color channel in parallel.
+Simplest Image Operations is [SimpleTransform](https://github.com/sami-badawi/shapelogic/blob/master/src/main/scala/org/shapelogic/sc/operation/SimpleTransform.scala)
+This creates an image of same type but with same structure where the same function is handling each color channel in parallel.
+
+## Generic Image Inverse
+
+Image Inverse is the hello world of image processing operations. This is how it looks in ShapeLogic
+
+```scala
+
+  def makeInverseTransform[@specialized(Byte, Short, Int, Long, Float, Double) 
+      T: ClassTag: Numeric: Ordering: TransFunction](
+    inputImage: BufferImage[T]): SimpleTransform[T] = {
+    import GenericInverse.DirectInverse._
+    val genericFunction: TransFunction[T] = implicitly[TransFunction[T]]
+    val function: T => T = genericFunction.transform
+    new SimpleTransform[T](inputImage)(function)
+  }
+```
+
+This is using:
+
+```scala
+
+object GenericInverse {
+  object DirectInverse {
+
+    val onesByte: Byte = -1
+    implicit lazy val byteInverse: TransFunction[Byte] = new TransFunction[Byte] {
+      type Res = Byte
+      def transform(input: Byte): Byte = {
+        (~input).toByte
+      }
+    }
+
+```
 
 See [ThresholdOperation](https://github.com/sami-badawi/shapelogic-scala/blob/master/src/main/scala/org/shapelogic/sc/operation/ThresholdOperation.scala) for an operation that is a little more general.
 
