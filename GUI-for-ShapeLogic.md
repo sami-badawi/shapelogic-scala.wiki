@@ -1,4 +1,4 @@
-The primary focus for ShapeLogic is to be an image processing library.
+The primary focus for ShapeLogic is to be an image processing library. It can also be started in GUI mode. The main GUI is written in JavaFX, but there is an experimental one in ImgaeJ in a branch called feature/imagej, this branch also can run the JavaFX GUI so they are not mutually exclusive.
 
 ## JavaFX GUI
 ShapeLogic has a simple JavaFX GUI. See image below:
