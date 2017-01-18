@@ -95,7 +95,7 @@ Currently the images loaders are using javax.imageio and JavaFX. They are only p
   * [Simulacrum](https://github.com/mpilquist/simulacrum) 
   * [javax.imageio](http://docs.oracle.com/javase/8/docs/api/javax/imageio/ImageIO.html)
 
-## Example of running command line scripts
+## Example Command Line Scripts
 
 ```
 Threshold:
