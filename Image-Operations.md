@@ -5,16 +5,23 @@ The work horse for generic image processing operations are:
 * [SimpleTransform](https://github.com/sami-badawi/shapelogic/blob/master/src/main/scala/org/shapelogic/sc/operation/SimpleTransform.scala)
 * [BaseOperation](https://github.com/sami-badawi/shapelogic/blob/master/src/main/scala/org/shapelogic/sc/operation/BaseOperation.scala)
 
-Image Operations are a little tricky. The type system does not give very good support for the special traits of a buffered image.
+These 2 operations are getting to a point where they will get the work done.
 
-There is a package with [Image Operations](https://github.com/sami-badawi/shapelogic-scala/tree/master/src/main/scala/org/shapelogic/sc/operation)
+There are in the [Image Operations](https://github.com/sami-badawi/shapelogic-scala/tree/master/src/main/scala/org/shapelogic/sc/operation) package.
+
+## SimpleTransform
 
 Simplest Image Operations is [SimpleTransform](https://github.com/sami-badawi/shapelogic/blob/master/src/main/scala/org/shapelogic/sc/operation/SimpleTransform.scala)
 This creates an image of same type but with same structure where the same function is handling each color channel in parallel.
+All it take to write one of those is a one function that take a number from an input channel and calculate the output channel. The problem is that the function need to be generic. Kind of like [Shapeless' Ploy function](https://github.com/milessabin/shapeless/wiki/Feature-overview:-shapeless-2.0.0#polymorphic-function-values)
+
+## BaseOperation
+
+This create an image with the same dimension, but with one output channel, but with the same buffer number type.
 
 ## Generic Image Inverse
 
-Image Inverse is the hello world of image processing operations. This is how it looks in ShapeLogic
+Image Inverse is using SimpleTransform. It is the hello world of image processing operations. This is how it looks in ShapeLogic:
 
 ```scala
 
@@ -44,10 +51,11 @@ object GenericInverse {
     }
 
 ```
+### Color2GrayOperation
 
-See [ThresholdOperation](https://github.com/sami-badawi/shapelogic-scala/blob/master/src/main/scala/org/shapelogic/sc/operation/ThresholdOperation.scala) for an operation that is a little more general.
+Turns color images with 3 or 4 color channels into gray scale images with 1 or 2 channels.
 
-Image Operations is work in progress.
+[Color2GrayOperation](https://github.com/sami-badawi/shapelogic-scala/blob/master/src/main/scala/org/shapelogic/sc/operation/Color2GrayOperation.scala) it is implemented using BaseOperation.
 
-The [Haskell library Repa](https://wiki.haskell.org/Numeric_Haskell:_A_Repa_Tutorial) moved the structure of an image into the type system, but Repa is hard to work with and not very intuitive coming from a non Haskell background.
 
+Writing generic image processing code is surprisingly hard.  It is also hard in Haskell. The [Haskell library Repa](https://wiki.haskell.org/Numeric_Haskell:_A_Repa_Tutorial) moved the structure of an image into the type system, but Repa is hard to work with and not very intuitive coming from a non Haskell background.
