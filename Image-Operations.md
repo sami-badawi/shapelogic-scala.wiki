@@ -57,5 +57,8 @@ Turns color images with 3 or 4 color channels into gray scale images with 1 or 2
 
 [Color2GrayOperation](https://github.com/sami-badawi/shapelogic-scala/blob/master/src/main/scala/org/shapelogic/sc/operation/Color2GrayOperation.scala) it is implemented using BaseOperation.
 
+## Writing Generic Image Operation is Hard
 
 Writing generic image processing code is surprisingly hard.  It is also hard in Haskell. The [Haskell library Repa](https://wiki.haskell.org/Numeric_Haskell:_A_Repa_Tutorial) moved the structure of an image into the type system, but Repa is hard to work with and not very intuitive coming from a non Haskell background.
+
+The C++ [Generic Image Library ](http://www.boost.org/doc/libs/1_44_0/libs/gil/doc/html/giltutorial.html) is pretty nice, but not simple.
