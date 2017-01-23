@@ -1,9 +1,17 @@
+---
+layout: page
+title: Image Operations
+permalink: /image-operations/
+---
+
 # Image Operations
 
 The work horse for generic image processing operations are:
 
 * [SimpleTransform](https://github.com/sami-badawi/shapelogic/blob/master/src/main/scala/org/shapelogic/sc/operation/SimpleTransform.scala)
 * [BaseOperation](https://github.com/sami-badawi/shapelogic/blob/master/src/main/scala/org/shapelogic/sc/operation/BaseOperation.scala)
+* [ImageOperation](https://github.com/sami-badawi/shapelogic/blob/master/src/main/scala/org/shapelogic/sc/operation/ImageOperation.scala)
+* [ChannelOperation](https://github.com/sami-badawi/shapelogic/blob/master/src/main/scala/org/shapelogic/sc/operation/ChannelOperation.scala)
 
 These 2 operations are getting to a point where they will get the work done.
 
@@ -18,6 +26,17 @@ All it take to write one of those is a one function that take a number from an i
 ## BaseOperation
 
 This create an image with the same dimension, but with one output channel, but with the same buffer number type.
+
+## ImageOperation
+
+* Input and output buffer type can be different.
+* Work on one color channel at a time, but the color channel can swap
+
+## ChannelOperation
+
+* Input and output buffer type is the same.
+* Work on one color channel at a time, the channel are handled in parallel. So only one function is needed.
+
 
 ## Generic Image Inverse
 
@@ -51,7 +70,8 @@ object GenericInverse {
     }
 
 ```
-### Color2GrayOperation
+
+### Color2GrayOperation ###
 
 Turns color images with 3 or 4 color channels into gray scale images with 1 or 2 channels.
 
@@ -62,3 +82,4 @@ Turns color images with 3 or 4 color channels into gray scale images with 1 or 2
 Writing generic image processing code is surprisingly hard.  It is also hard in Haskell. The [Haskell library Repa](https://wiki.haskell.org/Numeric_Haskell:_A_Repa_Tutorial) moved the structure of an image into the type system, but Repa is hard to work with and not very intuitive coming from a non Haskell background.
 
 The C++ [Generic Image Library ](http://www.boost.org/doc/libs/1_44_0/libs/gil/doc/html/giltutorial.html) is pretty nice, but not simple.
+
