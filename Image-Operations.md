@@ -1,11 +1,3 @@
----
-layout: page
-title: Image Operations
-permalink: /image-operations/
----
-
-# Image Operations
-
 The work horse for generic image processing operations are:
 
 * [SimpleTransform](https://github.com/sami-badawi/shapelogic/blob/master/src/main/scala/org/shapelogic/sc/operation/SimpleTransform.scala)
